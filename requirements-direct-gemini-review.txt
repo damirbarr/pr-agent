@@ -1,0 +1,12 @@
+# Requirements for direct_gemini_review.py
+# This script performs direct Gemini-based code reviews on GitHub PRs
+
+# Google Generative AI SDK for Gemini API
+google-generativeai>=0.3.0
+
+# Note: This script also requires the following system dependencies:
+# - gh (GitHub CLI) - Install from: https://cli.github.com/
+# - git - For cloning standards repositories
+#
+# All other dependencies (argparse, os, sys, tempfile, subprocess, pathlib, json, re)
+# are part of Python's standard library and don't need to be installed separately.

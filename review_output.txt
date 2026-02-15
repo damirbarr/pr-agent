@@ -1,0 +1,25 @@
+### Code Review (ordered by severity)
+
+- [HIGH] src/adapter/sentinel_adapter.cpp:L294 `return;` --- Early return skips remaining message fields
+  
+  Why: `OttonomyAvCommands` is a composite message. Returning early when a path is found prevents processing of other fields like gear or state.
+  
+  Fix: Remove the `return;` statements in the `enable_path_overlay_during_remote_driving` block.
+
+- [MEDIUM] src/adapter/sentinel_adapter.cpp:L390 `int i = 0` --- Use of signed integer for container indexing
+  
+  Why: Violates Ottopia style (Know Your Types). Container sizes and indices should use `std::size_t` to avoid 64-bit portability issues.
+  
+  Fix: Change loop variable type to `std::size_t`.
+
+- [MEDIUM] src/adapter/sentinel_adapter.cpp:L388 `path_overlay = m_adapter` --- Inefficient object copying
+  
+  Why: Using `value_or` followed by `clear_path()` performs an unnecessary copy of the existing path overlay just to discard its contents.
+  
+  Fix: Initialize a fresh `ottopia::PathOverlay` object locally instead of fetching and clearing the old one.
+
+- [MEDIUM] include/adapter/sentinel_adapter.h:L34 `bool enable_path_overlay_during_remote_driving;` --- Missing `m_` prefix for private member
+  
+  Why: Ottopia naming convention requires private members to use the `m_` prefix.
+  
+  Fix: Rename to `m_enable_path_overlay_during_remote_driving` or ensure it's in the `Config` struct.
